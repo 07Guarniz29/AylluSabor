@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayllu Sabor | Restaurant — Trujillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #151519;
+      --surface-2: #202026;
+      --border: #30303a;
+      --text: #fff8eb;
+      --muted: #b8b2a6;
+      --accent: #ff7a1a;
+      --pink: #ff5c8a;
+      --yellow: #ffd13b;
+      --lime: #84cc16;
+      --cyan: #22d3ee;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 92, 138, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.12), transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(132, 204, 22, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    h1, h2, h3, .brand { font-family: 'Fredoka', sans-serif; letter-spacing: 0.3px; }
+
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--yellow), var(--accent), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .brand::after {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: -5px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--lime));
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .nav-links { display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; cursor: pointer; font-weight: 500; }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .btn {
+      padding: 0.62rem 1.2rem;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--yellow), var(--accent), var(--pink));
+      color: #111;
+      border-color: #0b0b0d;
+      box-shadow: 0 4px 0 #0b0b0d;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-outline { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; }
+
+    .hero {
+      padding: 4.5rem 5%;
+      text-align: center;
+      border-bottom: 3px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 209, 59, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 30%, rgba(255, 92, 138, 0.2), transparent 30%),
+        linear-gradient(rgba(11, 11, 13, 0.75), rgba(11, 11, 13, 0.92)),
+        url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(132, 204, 22, 0.16);
+      color: #bef264;
+      border: 1px solid rgba(132, 204, 22, 0.45);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(180deg, #fff8eb 0%, var(--yellow) 48%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #000);
+    }
+    .hero-sub { font-style: italic; color: var(--yellow); font-size: 1.05rem; margin-bottom: 0.9rem; }
+    .hero p { color: #f3ede2; max-width: 640px; margin: 0 auto 2rem; font-size: 1rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .section { padding: 3rem 5%; max-width: 1240px; margin: 0 auto; }
+    .section-title { font-size: 2.1rem; margin-bottom: 1.4rem; text-align: center; color: var(--yellow); }
+
+    .filters { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--yellow), var(--accent));
+      border-color: var(--yellow);
+      color: #111;
+    }
+
+    .home-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      gap: 1.8rem;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .home-layout { grid-template-columns: 1fr; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 0 #060608;
+    }
+    .card-img-wrap {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+    }
+    .card-img-wrap img { width: 100%; height: 175px; object-fit: cover; display: block; transition: 0.25s; }
+    .card-img-wrap:hover img { transform: scale(1.04); }
+    .card-zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 11, 13, 0.85);
+      color: var(--yellow);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .card-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
+    .card-cat { font-size: 0.72rem; text-transform: uppercase; color: var(--cyan); font-weight: 700; margin-bottom: 0.2rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .price { color: var(--yellow); font-weight: 700; white-space: nowrap; }
+    .card-desc { color: var(--muted); font-size: 0.87rem; margin-bottom: 0.9rem; flex: 1; }
+    .card-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: rgba(132, 204, 22, 0.18); color: #bef264; }
+    .badge-off { background: rgba(220, 38, 38, 0.22); color: #fca5a5; }
+    .badge-warn { background: rgba(255, 209, 59, 0.2); color: var(--yellow); }
+
+    .panel-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 6px 0 #060608;
+    }
+    .sticky-cart {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding-right: 0.7rem;
+    }
+    .sticky-cart::-webkit-scrollbar { width: 8px; }
+    .sticky-cart::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 999px; }
+    .sticky-cart::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
+    #pedidoBox .form-group { margin-bottom: 0.65rem; }
+    #pedidoBox input, #pedidoBox select { padding: 0.5rem 0.75rem; }
+    @media (max-height: 740px), (max-width: 980px) {
+      .sticky-cart {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 1.4rem;
+      }
+    }
+
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.8rem; }
+
+    /* Croquis del restaurante */
+    .floor-legend { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; font-size: 0.8rem; color: var(--muted); }
+    .floor-map {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .zone-top {
+      width: min(380px, 100%);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .zone-top .table-node:first-child { grid-column: span 2; }
+    .street-bar {
+      width: 100%;
+      background: #25262e;
+      border: 2px dashed var(--cyan);
+      color: var(--cyan);
+      text-align: center;
+      padding: 0.55rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    .kitchen-box {
+      width: min(260px, 100%);
+      background: rgba(255, 122, 26, 0.14);
+      border: 2px solid var(--accent);
+      color: var(--yellow);
+      text-align: center;
+      padding: 0.55rem;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .zone-bottom {
+      width: min(440px, 100%);
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+    .table-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .table-node.free { border-color: var(--lime); }
+    .table-node.reserved { border-color: var(--yellow); opacity: 0.88; }
+    .table-node.occupied { border-color: var(--pink); opacity: 0.88; }
+    .table-node.maintenance { border-color: var(--danger); opacity: 0.68; }
+    .table-node.selected { outline: 3px solid var(--cyan); transform: translateY(-1px); }
+    .table-node:disabled { cursor: not-allowed; }
+
+    /* Página aparte de detalle del platillo */
+    .detail-page {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      box-shadow: 0 10px 0 #060608;
+    }
+    .detail-photo-box {
+      background: #0d0d10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      border-right: 2px solid var(--border);
+    }
+    .detail-photo-box img {
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+    }
+    .detail-info { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .detail-price { font-size: 1.7rem; font-weight: 700; color: var(--yellow); }
+    .qty-control { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .qty-control input { width: 76px; text-align: center; }
+
+    .form-group { margin-bottom: 0.95rem; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+
+    .price-input { width: 96px; padding: 0.35rem 0.55rem; font-size: 0.85rem; display: inline-block; }
+    .thumb-mini { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .preview-box { margin-top: 0.6rem; display: flex; align-items: center; gap: 0.8rem; }
+    .preview-box img { width: 96px; height: 68px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--border); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.72rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--cyan); font-weight: 600; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .demo-box { margin-top: 1rem; padding: 0.8rem; border-radius: 10px; background: var(--surface-2); font-size: 0.82rem; color: var(--muted); }
+
+    footer { border-top: 2px solid var(--border); padding: 2rem 5%; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--surface-2);
+      border-left: 5px solid var(--lime);
+      color: var(--text);
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+      z-index: 300;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="brand" onclick="navigateHome()">Ayllu Sabor</div>
+    <nav class="nav-links">
+      <a onclick="navigateHome('carta')">Carta</a>
+      <a onclick="navigateHome('reservas')">Reservar Mesa</a>
+      <a onclick="navigateHome('ubicacion')">Ubicación</a>
+      <button class="btn btn-outline btn-sm" onclick="openCartDrawerOrScroll()">Pedido (<span id="navCartCount">0</span>)</button>
+      <button class="btn btn-outline btn-sm hidden" id="btnAdminPanel" onclick="showView('admin')">Panel Admin</button>
+      <button class="btn btn-primary btn-sm" id="btnAdminLogin" onclick="openAdminModal()">Admin</button>
+      <button class="btn btn-danger btn-sm hidden" id="btnLogout" onclick="logoutAdmin()">Salir</button>
+    </nav>
+  </header>
+
+  <!-- PÁGINA PRINCIPAL (CLIENTES: CARTA + PEDIDO + RESERVA) -->
+  <main id="viewHome">
+    <section class="hero">
+      <span class="hero-tag">Carta para llevar · Trujillo – Perú</span>
+      <h1>AYLLU RESTAURANT</h1>
+      <div class="hero-sub">“Más que comida, buenos momentos”</div>
+      <p>Pide directo en la carta sin necesidad de registrarte. Toca cualquier foto para abrir su vista ampliada y agregar más platillos.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="scrollToSection('carta')">Ver Carta y Pedir</button>
+        <button class="btn btn-outline" onclick="scrollToSection('reservas')">Reservar Mesa</button>
+      </div>
+    </section>
+
+    <section class="section" id="carta">
+      <h2 class="section-title">Carta para Llevar</h2>
+      <div class="filters" id="categoryFilters"></div>
+
+      <div class="home-layout">
+        <div class="grid" id="publicMenuGrid"></div>
+
+        <!-- PANEL DE PEDIDO DIRECTO DEL CLIENTE CON SCROLL -->
+        <aside class="panel-box sticky-cart" id="pedidoBox">
+          <h3 style="margin-bottom:0.8rem;">Tu Pedido (<span id="cartCount">0</span>)</h3>
+          <div id="cartItems" style="margin-bottom:1rem; color:var(--muted);">Aún no agregas platillos.</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-top:0.6rem; border-top:1px solid var(--border);">
+            <strong>Total:</strong>
+            <strong style="color:var(--yellow); font-size:1.15rem;">S/ <span id="cartTotal">0.00</span></strong>
+          </div>
+
+          <form onsubmit="placeClientOrder(event)">
+            <div class="form-group">
+              <label>Tu nombre</label>
+              <input type="text" id="orderCustomerName" required placeholder="Ej: Carlos Mendoza" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Teléfono / WhatsApp</label>
+                <input type="tel" id="orderCustomerPhone" required placeholder="999 000 111" />
+              </div>
+              <div class="form-group">
+                <label>Entrega</label>
+                <select id="orderDeliveryType">
+                  <option>Para llevar / Recojo</option>
+                  <option>Delivery</option>
+                  <option>Consumo en local</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Dirección o referencia (si es delivery)</label>
+              <input type="text" id="orderAddress" placeholder="Opcional" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Pedido</button>
+          </form>
+
+          <div id="lastOrderConfirmation" class="hidden" style="margin-top:1rem; padding:0.8rem; border-radius:10px; background:var(--surface-2); border:1px solid var(--lime); font-size:0.85rem;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="reservas">
+      <h2 class="section-title">Reservar Mesa</h2>
+      <div class="panel-box" style="max-width:780px; margin:0 auto;">
+        <form onsubmit="createClientReservation(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" id="resName" required placeholder="Tu nombre" />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="resPhone" required placeholder="999 000 111" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha</label>
+              <input type="date" id="resDate" required onchange="onReservationScheduleChange()" />
+            </div>
+            <div class="form-group">
+              <label>Hora</label>
+              <input type="time" id="resTime" required onchange="onReservationScheduleChange()" />
+            </div>
+            <div class="form-group">
+              <label>Personas</label>
+              <input type="number" id="resGuests" min="1" max="20" value="2" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Selecciona una mesa disponible (croquis del local)</label>
+            <div class="floor-legend">
+              <span class="badge badge-ok">Libre</span>
+              <span class="badge badge-warn">Reservada / Ocupada</span>
+              <span class="badge badge-off">Mantenimiento</span>
+            </div>
+            <div id="clientFloorMap" class="floor-map"></div>
+            <input type="hidden" id="resTableId" required />
+            <small id="resSelectedLabel" style="display:block; margin-top:0.45rem; color:var(--cyan);">Ninguna mesa seleccionada.</small>
+          </div>
+
+          <div class="form-group">
+            <label>Notas adicionales (opcional)</label>
+            <input type="text" id="resNotes" placeholder="Ej: Cumpleaños, mesa para grupo" />
+          </div>
+          <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="ubicacion">
+      <h2 class="section-title">Ubicación y Horarios</h2>
+      <div class="panel-box" style="text-align:center;">
+        <p><strong>Ciudad:</strong> Trujillo – Perú</p>
+        <p style="margin-top:0.5rem; color:var(--muted);">Buena comida, mejores historias · Parrilla, pastas, cócteles y amigos</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PÁGINA APARTE: DETALLE AMPLIADO DEL PLATILLO -->
+  <section id="viewDishDetail" class="section hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.2rem;">
+      <button class="btn btn-outline btn-sm" onclick="navigateHome('carta')">← Volver a la carta</button>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" id="detailNewTabLink" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+        <button class="btn btn-primary btn-sm" onclick="navigateHome('pedidoBox')">Ver pedido (<span id="detailCartCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="detail-page" id="dishDetailContent"></div>
+  </section>
+
+  <!-- PANEL ADMINISTRACIÓN (SOLO ADMIN) -->
+  <section id="viewAdmin" class="section hidden">
+    <h2 class="section-title" style="text-align:left;">Panel de Administración — Ayllu Restaurant</h2>
+    <div class="tabs">
+      <button class="btn btn-outline btn-sm active" id="atab-menu" onclick="switchAdminTab('menu')">Gestionar Carta</button>
+      <button class="btn btn-outline btn-sm" id="atab-pedidos" onclick="switchAdminTab('pedidos')">Pedidos</button>
+      <button class="btn btn-outline btn-sm" id="atab-reservas" onclick="switchAdminTab('reservas')">Reservas</button>
+      <button class="btn btn-outline btn-sm" id="atab-mesas" onclick="switchAdminTab('mesas')">Mesas</button>
+    </div>
+
+    <div id="adminMenu">
+      <div class="panel-box">
+        <h3 style="margin-bottom:1rem;">Agregar Nuevo Plato</h3>
+        <form onsubmit="addMenuItem(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre del plato</label>
+              <input type="text" id="newItemName" required />
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select id="newItemCat">
+                <option>Parrillas</option>
+                <option>Alitas</option>
+                <option>Combos</option>
+                <option>Pastas y Salteados</option>
+                <option>Guarniciones</option>
+                <option>Bebidas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Precio (S/)</label>
+              <input type="number" step="0.5" min="1" id="newItemPrice" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <input type="text" id="newItemDesc" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>URL de imagen (opcional)</label>
+              <input type="url" id="newItemImg" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label>O subir foto desde dispositivo</label>
+              <input type="file" id="newItemFile" accept="image/*" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar Plato</button>
+        </form>
+      </div>
+
+      <div class="panel-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1rem;">
+          <h3>Carta Actual (Editar plato completo o precio rápido)</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetMenuToDefault()">Restaurar carta de Ayllu</button>
+        </div>
+        <div class="table-wrap" id="adminMenuTable"></div>
+      </div>
+    </div>
+
+    <div id="adminPedidos" class="panel-box hidden">
+      <h3 style="margin-bottom:1rem;">Pedidos de Clientes</h3>
+      <div class="table-wrap" id="adminOrdersTable"></div>
+    </div>
+
+    <div id="adminReservas" class="panel-box hidden">
+      <h3 style="margin-bottom:1rem;">Reservas de Clientes</h3>
+      <div class="table-wrap" id="adminReservationsTable"></div>
+    </div>
+
+    <div id="adminMesas" class="panel-box hidden">
+      <h3 style="margin-bottom:0.5rem;">Croquis y Control de Mesas</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">Haz clic en una mesa del croquis para rotar su estado operativo (Libre → Ocupada → Mantenimiento).</p>
+      <div id="adminFloorMap" class="floor-map" style="margin-bottom:1.2rem;"></div>
+      <div id="adminTableControls" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- MODAL EDITAR PLATO (ADMIN) -->
+  <div class="modal-backdrop hidden" id="editItemModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeEditItemModal()">&times;</button>
+      <h3 style="margin-bottom:1rem;">Editar Plato</h3>
+      <form onsubmit="saveEditedItem(event)">
+        <input type="hidden" id="editItemId" />
+        <div class="form-group">
+          <label>Nombre del plato</label>
+          <input type="text" id="editItemName" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="editItemCat">
+              <option>Parrillas</option>
+              <option>Alitas</option>
+              <option>Combos</option>
+              <option>Pastas y Salteados</option>
+              <option>Guarniciones</option>
+              <option>Bebidas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Precio (S/)</label>
+            <input type="number" step="0.5" min="0.5" id="editItemPrice" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <input type="text" id="editItemDesc" required />
+        </div>
+        <div class="form-group">
+          <label>URL de imagen</label>
+          <input type="url" id="editItemImgUrl" placeholder="https://..." oninput="previewEditUrl()" />
+        </div>
+        <div class="form-group">
+          <label>Subir nueva imagen (reemplaza la foto actual)</label>
+          <input type="file" id="editItemImgFile" accept="image/*" onchange="handleEditFileUpload(event)" />
+        </div>
+        <div class="preview-box">
+          <img id="editItemPreview" src="" alt="Vista previa" />
+          <span style="font-size:0.82rem; color:var(--muted);">Vista previa de la foto del plato</span>
+        </div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1.2rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeEditItemModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN EXCLUSIVO PARA ADMINISTRACIÓN -->
+  <div class="modal-backdrop hidden" id="adminAuthModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAdminModal()">&times;</button>
+      <h3 style="margin-bottom:0.4rem;">Acceso Administración</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;">Los clientes no requieren iniciar sesión para pedir.</p>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>Correo de administrador</label>
+          <input type="email" id="adminEmail" required placeholder="admin@ayllurestaurant.pe" />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="adminPass" required placeholder="••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar al Panel</button>
+      </form>
+      <div class="demo-box">
+        <strong>Demo Admin:</strong> <code>admin@ayllurestaurant.pe</code> / <code>admin123</code>
+        <div style="margin-top:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fillAdminDemo()">Completar Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Ayllu Restaurant — Trujillo, Perú. Todos los derechos reservados.</p>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const IMG = {
+      parrilla: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80",
+      alitas: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1000&q=80",
+      combo: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=80",
+      pasta: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1000&q=80",
+      salteado: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1000&q=80",
+      guarnicion: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=80",
+      bebida: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1000&q=80"
+    };
+
+    const DEFAULT_MENU = [
+      { id: 1, name: "Pollo pecho", category: "Parrillas", price: 22, desc: "Corte de pecho a la parrilla.", img: IMG.parrilla, available: true },
+      { id: 2, name: "Pollo pierna", category: "Parrillas", price: 21, desc: "Corte de pierna a la parrilla.", img: IMG.parrilla, available: true },
+      { id: 3, name: "Tira de Cerdo", category: "Parrillas", price: 32, desc: "Tira de cerdo sellada a las brasas.", img: IMG.parrilla, available: true },
+      { id: 4, name: "Tira de Res", category: "Parrillas", price: 34, desc: "Tira de res a la parrilla.", img: IMG.parrilla, available: true },
+      { id: 5, name: "Churrasco", category: "Parrillas", price: 28, desc: "Churrasco jugoso a la brasa.", img: IMG.parrilla, available: true },
+      { id: 6, name: "Chancho", category: "Parrillas", price: 24, desc: "Corte de chancho a la parrilla.", img: IMG.parrilla, available: true },
+      { id: 7, name: "Anticucho", category: "Parrillas", price: 18, desc: "Anticucho tradicional a la brasa.", img: IMG.parrilla, available: true },
+      { id: 8, name: "Chorizo", category: "Parrillas", price: 18, desc: "Chorizo artesanal a la parrilla.", img: IMG.parrilla, available: true },
+      { id: 9, name: "Alitas Acevichadas (5 un.)", category: "Alitas", price: 19, desc: "5 alitas bañadas en salsa acevichada.", img: IMG.alitas, available: true },
+      { id: 10, name: "Alitas parrilleras (5 un.)", category: "Alitas", price: 19, desc: "5 alitas al estilo parrillero.", img: IMG.alitas, available: true },
+      { id: 11, name: "Alitas picantes (5 un.)", category: "Alitas", price: 19, desc: "5 alitas con toque picante.", img: IMG.alitas, available: true },
+      { id: 12, name: "Alitas broster (5 un.)", category: "Alitas", price: 19, desc: "5 alitas crocantes al estilo broster.", img: IMG.alitas, available: true },
+      { id: 13, name: "Alitas Maracuya (5 un.)", category: "Alitas", price: 19, desc: "5 alitas en salsa de maracuyá.", img: IMG.alitas, available: true },
+      { id: 14, name: "Alitas Búfalo (5 un.)", category: "Alitas", price: 19, desc: "5 alitas estilo búfalo.", img: IMG.alitas, available: true },
+      { id: 15, name: "Alitas Huancaina (5 un.)", category: "Alitas", price: 19, desc: "5 alitas en salsa a la huancaína.", img: IMG.alitas, available: true },
+      { id: 16, name: "Alitas BBQ (5 un.)", category: "Alitas", price: 19, desc: "5 alitas en salsa BBQ.", img: IMG.alitas, available: true },
+      { id: 17, name: "Combo 10 Alitas", category: "Combos", price: 34, desc: "10 alitas (1 o 2 sabores a elegir).", img: IMG.alitas, available: true },
+      { id: 18, name: "Combo 20 Alitas", category: "Combos", price: 64, desc: "20 alitas (1 o 4 sabores a elegir).", img: IMG.alitas, available: true },
+      { id: 19, name: "Parrilla Mixta", category: "Combos", price: 89, desc: "1 chuleta + 1/4 de pollo + churrasco + 2 chorizos + 2 anticuchos + papas fritas + ensalada.", img: IMG.combo, available: true },
+      { id: 20, name: "Parrilla Ayllu", category: "Combos", price: 185, desc: "Tira de cerdo de 500 gr + 2 churrascos + 3 1/8 de pollo + chorizos + 2 anticuchos + ensalada + papas.", img: IMG.combo, available: true },
+      { id: 21, name: "Mostrito Parrillero", category: "Combos", price: 16, desc: "Chaufa + papas + ensalada + pollo.", img: IMG.salteado, available: true },
+      { id: 22, name: "Fetuccini Alpesto", category: "Pastas y Salteados", price: 20, desc: "Pasta en salsa al pesto tradicional.", img: IMG.pasta, available: true },
+      { id: 23, name: "Fetuccini a lo Alfredo", category: "Pastas y Salteados", price: 20, desc: "Pasta cremosa en salsa Alfredo.", img: IMG.pasta, available: true },
+      { id: 24, name: "Fetuccini a la Huancaina", category: "Pastas y Salteados", price: 21, desc: "Pasta en salsa a la huancaína.", img: IMG.pasta, available: true },
+      { id: 25, name: "Huancalomo", category: "Pastas y Salteados", price: 27, desc: "Lomo salteado acompañado de huancaína.", img: IMG.salteado, available: true },
+      { id: 26, name: "Huancalitas", category: "Pastas y Salteados", price: 26, desc: "Alitas con salsa a la huancaína.", img: IMG.salteado, available: true },
+      { id: 27, name: "Tallarín saltado / Carne", category: "Pastas y Salteados", price: 25, desc: "Tallarín saltado tradicional con carne.", img: IMG.salteado, available: true },
+      { id: 28, name: "Tallarín saltado / pollo", category: "Pastas y Salteados", price: 21, desc: "Tallarín saltado tradicional con pollo.", img: IMG.salteado, available: true },
+      { id: 29, name: "Fetuccini Especial (pollo, chuleta, churrasco)", category: "Pastas y Salteados", price: 28, desc: "Fetuccini con pollo, chuleta y churrasco.", img: IMG.pasta, available: true },
+      { id: 30, name: "Fetuccini Especial (alitas, sabor a elegir)", category: "Pastas y Salteados", price: 26, desc: "Fetuccini acompañado de alitas con sabor a elegir.", img: IMG.pasta, available: true },
+      { id: 31, name: "Arroz Chaufa", category: "Guarniciones", price: 9, desc: "Porción de arroz chaufa.", img: IMG.salteado, available: true },
+      { id: 32, name: "Arroz Blanco", category: "Guarniciones", price: 7, desc: "Porción de arroz blanco.", img: IMG.salteado, available: true },
+      { id: 33, name: "Papas Fritas Mega", category: "Guarniciones", price: 12, desc: "Porción mega de papas fritas.", img: IMG.guarnicion, available: true },
+      { id: 34, name: "Papas Nativas", category: "Guarniciones", price: 12, desc: "Porción de papas nativas.", img: IMG.guarnicion, available: true },
+      { id: 35, name: "1 Chorizo", category: "Guarniciones", price: 5, desc: "Unidad adicional de chorizo.", img: IMG.parrilla, available: true },
+      { id: 36, name: "Jarra de Chicha", category: "Bebidas", price: 14, desc: "Jarra de chicha morada.", img: IMG.bebida, available: true },
+      { id: 37, name: "Jarra de Maracuya", category: "Bebidas", price: 16, desc: "Jarra refrescante de maracuyá.", img: IMG.bebida, available: true },
+      { id: 38, name: "Jarra de Limonada", category: "Bebidas", price: 14, desc: "Jarra de limonada natural.", img: IMG.bebida, available: true },
+      { id: 39, name: "Limonada Cherry", category: "Bebidas", price: 16, desc: "Limonada con toque cherry.", img: IMG.bebida, available: true },
+      { id: 40, name: "Maracuya Frozen", category: "Bebidas", price: 18, desc: "Bebida frozen de maracuyá.", img: IMG.bebida, available: true },
+      { id: 41, name: "Limonada Frozen", category: "Bebidas", price: 18, desc: "Limonada frozen.", img: IMG.bebida, available: true },
+      { id: 42, name: "Gaseosa 1 lt", category: "Bebidas", price: 6, desc: "Botella de 1 litro.", img: IMG.bebida, available: true },
+      { id: 43, name: "Gaseosa 2 lt", category: "Bebidas", price: 9, desc: "Botella de 2 litros.", img: IMG.bebida, available: true },
+      { id: 44, name: "Gaseosa personal", category: "Bebidas", price: 4, desc: "Presentación personal.", img: IMG.bebida, available: true }
+    ];
+
+    const DEFAULT_TABLES = [
+      { id: 1, name: "Mesa 1", zone: "top", seats: 4, status: "free" },
+      { id: 2, name: "Mesa 2", zone: "top", seats: 4, status: "free" },
+      { id: 3, name: "Mesa 3", zone: "top", seats: 2, status: "free" },
+      { id: 4, name: "Mesa 4", zone: "bottom", seats: 4, status: "free" },
+      { id: 5, name: "Mesa 5", zone: "bottom", seats: 4, status: "free" },
+      { id: 6, name: "Mesa 6", zone: "bottom", seats: 4, status: "free" },
+      { id: 7, name: "Mesa 7", zone: "bottom", seats: 4, status: "free" },
+      { id: 8, name: "Mesa 8", zone: "bottom", seats: 6, status: "free" },
+      { id: 9, name: "Mesa 9", zone: "bottom", seats: 6, status: "free" }
+    ];
+
+    const ADMIN_CREDS = { email: "admin@ayllurestaurant.pe", pass: "admin123" };
+    const FALLBACK_IMG = IMG.parrilla;
+
+    let menu = JSON.parse(localStorage.getItem("ar_menu")) || JSON.parse(JSON.stringify(DEFAULT_MENU));
+    let tables = JSON.parse(localStorage.getItem("ar_tables")) || JSON.parse(JSON.stringify(DEFAULT_TABLES));
+    let orders = JSON.parse(localStorage.getItem("ar_orders")) || [];
+    let reservations = JSON.parse(localStorage.getItem("ar_reservations")) || [];
+    let cart = JSON.parse(localStorage.getItem("ar_cart")) || [];
+    let isAdminLogged = JSON.parse(localStorage.getItem("ar_admin_logged")) || false;
+    let selectedCategory = "Todos";
+    let editUploadedDataUrl = "";
+    let activeDishId = null;
+
+    function isSafeImageUrl(url) {
+      if (!url) return false;
+      if (url.startsWith("data:image/")) return true;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem("ar_menu", JSON.stringify(menu));
+        localStorage.setItem("ar_tables", JSON.stringify(tables));
+        localStorage.setItem("ar_orders", JSON.stringify(orders));
+        localStorage.setItem("ar_reservations", JSON.stringify(reservations));
+        localStorage.setItem("ar_cart", JSON.stringify(cart));
+        localStorage.setItem("ar_admin_logged", JSON.stringify(isAdminLogged));
+        return true;
+      } catch {
+        showToast("Espacio local lleno: usa una URL de imagen o una foto más liviana.");
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateAdminNavbar() {
+      document.getElementById("btnAdminLogin").classList.toggle("hidden", isAdminLogged);
+      document.getElementById("btnAdminPanel").classList.toggle("hidden", !isAdminLogged);
+      document.getElementById("btnLogout").classList.toggle("hidden", !isAdminLogged);
+    }
+
+    function showView(view) {
+      document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
+      document.getElementById("viewDishDetail").classList.toggle("hidden", view !== "detail");
+      document.getElementById("viewAdmin").classList.toggle("hidden", view !== "admin");
+      if (view === "home") {
+        renderPublicMenu();
+        renderFloorLayout("clientFloorMap", "client");
+      }
+      if (view === "detail" && activeDishId) renderDishDetail(activeDishId);
+      if (view === "admin") {
+        if (!isAdminLogged) return openAdminModal();
+        renderAdminMenu();
+        renderAdminOrders();
+        renderAdminReservations();
+        renderAdminTables();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateHome(sectionId = null) {
+      if (location.hash.startsWith("#platillo=")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      showView("home");
+      if (sectionId) setTimeout(() => scrollToSection(sectionId), 60);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openCartDrawerOrScroll() {
+      showView("home");
+      setTimeout(() => scrollToSection("pedidoBox"), 60);
+    }
+
+    // Página aparte del platillo
+    function openDishPage(id) {
+      activeDishId = Number(id);
+      location.hash = `platillo=${activeDishId}`;
+      showView("detail");
+    }
+
+    function renderDishDetail(id) {
+      const item = menu.find(m => m.id === Number(id));
+      if (!item) return navigateHome("carta");
+
+      const baseUrl = location.href.split("#")[0];
+      document.getElementById("detailNewTabLink").href = `${baseUrl}#platillo=${item.id}`;
+
+      document.getElementById("dishDetailContent").innerHTML = `
+        <div class="detail-photo-box">
+          <img src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}">
+        </div>
+        <div class="detail-info">
+          <div class="card-cat">${item.category}</div>
+          <h2 style="font-size:2rem; color:var(--yellow);">${item.name}</h2>
+          <div class="detail-price">S/ ${Number(item.price).toFixed(2)}</div>
+          <span class="badge ${item.available ? 'badge-ok' : 'badge-off'}" style="width:fit-content;">
+            ${item.available ? 'Disponible' : 'Agotado'}
+          </span>
+          <p style="color:var(--muted); font-size:1rem;">${item.desc}</p>
+
+          ${item.available ? `
+            <div class="form-group" style="margin-top:0.5rem;">
+              <label>Cantidad</label>
+              <div class="qty-control">
+                <button type="button" class="btn btn-outline btn-sm" onclick="stepDetailQty(-1)">-</button>
+                <input type="number" id="detailQty" min="1" max="50" value="1" />
+                <button type="button" class="btn btn-outline btn-sm" onclick="stepDetailQty(1)">+</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notas para cocina (opcional)</label>
+              <input type="text" id="detailNote" placeholder="Ej: Sin ají, término medio, sabor BBQ" />
+            </div>
+            <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:auto;">
+              <button class="btn btn-primary" onclick="addDishFromDetail(${item.id}, false)">Agregar al pedido</button>
+              <button class="btn btn-outline" onclick="addDishFromDetail(${item.id}, true)">Agregar y seguir viendo carta</button>
+            </div>
+          ` : `<p style="color:#fca5a5;">Este platillo está agotado por el momento.</p>`}
+        </div>
+      `;
+    }
+
+    function stepDetailQty(delta) {
+      const input = document.getElementById("detailQty");
+      if (!input) return;
+      input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+    }
+
+    function addDishFromDetail(id, returnToMenu) {
+      const qty = Math.max(1, parseInt(document.getElementById("detailQty")?.value, 10) || 1);
+      const note = (document.getElementById("detailNote")?.value || "").trim();
+      addToCart(id, qty, note);
+      if (returnToMenu) navigateHome("carta");
+    }
+
+    // Carta pública
+    function renderPublicMenu() {
+      const cats = ["Todos", "Parrillas", "Alitas", "Combos", "Pastas y Salteados", "Guarniciones", "Bebidas"];
+      document.getElementById("categoryFilters").innerHTML = cats.map(c =>
+        `<button class="btn btn-outline btn-sm filter-btn ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}'; renderPublicMenu()">${c}</button>`
+      ).join("");
+
+      const filtered = menu.filter(item => selectedCategory === "Todos" || item.category === selectedCategory);
+      document.getElementById("publicMenuGrid").innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="card-img-wrap" onclick="openDishPage(${item.id})" title="Toca para ver en página aparte">
+            <img src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}">
+            <span class="card-zoom-hint">Ampliar</span>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${item.category}</div>
+            <div class="card-header">
+              <strong>${item.name}</strong>
+              <span class="price">S/ ${Number(item.price).toFixed(2)}</span>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <span class="badge ${item.available ? 'badge-ok' : 'badge-off'}">${item.available ? 'Disponible' : 'Agotado'}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openDishPage(${item.id})">Ver detalle</button>
+              ${item.available ? `<button class="btn btn-primary btn-sm" style="flex:1;" onclick="addToCart(${item.id}, 1)">+ Pedir</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Carrito del cliente
+    function addToCart(id, qty = 1, note = "") {
+      const item = menu.find(i => i.id === id);
+      if (!item || !item.available) return;
+      const existing = cart.find(c => c.id === id && (c.note || "") === note);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: item.id, name: item.name, qty, note });
+      saveData();
+      renderCart();
+      showToast(`${qty}x ${item.name} agregado al pedido.`);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveData();
+      renderCart();
+    }
+
+    function getCartDetailed() {
+      return cart.map((c, idx) => {
+        const item = menu.find(m => m.id === c.id);
+        const unitPrice = item ? Number(item.price) : 0;
+        const name = item ? item.name : c.name;
+        return { idx, id: c.id, name, qty: c.qty, note: c.note || "", unitPrice, subtotal: unitPrice * c.qty };
+      });
+    }
+
+    function renderCart() {
+      const detailed = getCartDetailed();
+      const count = detailed.reduce((s, c) => s + c.qty, 0);
+      const total = detailed.reduce((s, c) => s + c.subtotal, 0);
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("navCartCount").textContent = count;
+      const detailCountEl = document.getElementById("detailCartCount");
+      if (detailCountEl) detailCountEl.textContent = count;
+      document.getElementById("cartTotal").textContent = total.toFixed(2);
+
+      if (!detailed.length) {
+        document.getElementById("cartItems").innerHTML = "Aún no agregas platillos.";
+        return;
+      }
+      document.getElementById("cartItems").innerHTML = detailed.map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.45rem 0; border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:0.9rem;"><strong>${c.qty}x</strong> ${c.name} — <span style="color:var(--yellow);">S/ ${c.subtotal.toFixed(2)}</span></div>
+            ${c.note ? `<small style="color:var(--cyan);">Nota: ${c.note}</small>` : ""}
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeFromCart(${c.idx})">Quitar</button>
+        </div>
+      `).join("");
+    }
+
+    function placeClientOrder(e) {
+      e.preventDefault();
+      if (!cart.length) return showToast("Agrega al menos un platillo.");
+      const detailed = getCartDetailed();
+      const total = detailed.reduce((s, c) => s + c.subtotal, 0);
+      const customerName = document.getElementById("orderCustomerName").value.trim();
+      const phone = document.getElementById("orderCustomerPhone").value.trim();
+      const deliveryType = document.getElementById("orderDeliveryType").value;
+      const address = document.getElementById("orderAddress").value.trim();
+
+      orders.unshift({
+        id: Date.now(),
+        customerName,
+        phone,
+        deliveryType,
+        address,
+        items: detailed.map(c => `${c.qty}x ${c.name}${c.note ? ` (${c.note})` : ""}`).join(", "),
+        total,
+        status: "Pendiente",
+        date: new Date().toLocaleString()
+      });
+      cart = [];
+      saveData();
+      renderCart();
+      e.target.reset();
+
+      const box = document.getElementById("lastOrderConfirmation");
+      box.classList.remove("hidden");
+      box.innerHTML = `<strong>Pedido registrado</strong> para ${customerName} (${deliveryType}) · Total: <strong>S/ ${total.toFixed(2)}</strong>.`;
+      showToast("Pedido enviado a Ayllu Restaurant.");
+    }
+
+    // Mesas y reservas
+    function isTableBookedAt(tableId, date, time) {
+      if (!date || !time) return false;
+      return reservations.some(r => r.tableId === tableId && r.date === date && r.time === time && r.status !== "Cancelada");
+    }
+
+    function onReservationScheduleChange() {
+      const selectedId = Number(document.getElementById("resTableId").value || 0);
+      const date = document.getElementById("resDate").value;
+      const time = document.getElementById("resTime").value;
+      if (selectedId && isTableBookedAt(selectedId, date, time)) {
+        document.getElementById("resTableId").value = "";
+        document.getElementById("resSelectedLabel").textContent = "La mesa elegida ya está reservada en ese horario; selecciona otra.";
+      }
+      renderFloorLayout("clientFloorMap", "client");
+    }
+
+    function selectTableForReservation(id) {
+      const table = tables.find(t => t.id === id);
+      if (!table) return;
+      document.getElementById("resTableId").value = id;
+      document.getElementById("resSelectedLabel").textContent = `Seleccionaste: ${table.name} (${table.seats} personas)`;
+      renderFloorLayout("clientFloorMap", "client");
+    }
+
+    function renderFloorLayout(targetId, mode = "client") {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const date = document.getElementById("resDate")?.value || "";
+      const time = document.getElementById("resTime")?.value || "";
+      const selectedId = Number(document.getElementById("resTableId")?.value || 0);
+
+      const labelMap = {
+        free: "Libre",
+        reserved: "Reservada",
+        occupied: "Ocupada",
+        maintenance: "Mantenimiento"
+      };
+
+      const nodeHtml = (t) => {
+        const booked = isTableBookedAt(t.id, date, time);
+        const effectiveStatus = t.status !== "free" ? t.status : (booked ? "reserved" : "free");
+        const disabled = mode === "client" && effectiveStatus !== "free";
+        const isSelected = mode === "client" && selectedId === t.id;
+        const badgeClass = effectiveStatus === "free" ? "badge-ok" : (effectiveStatus === "maintenance" ? "badge-off" : "badge-warn");
+
+        return `
+          <button type="button"
+            class="table-node ${effectiveStatus} ${isSelected ? "selected" : ""}"
+            ${disabled ? "disabled" : ""}
+            onclick="${mode === "client" ? `selectTableForReservation(${t.id})` : `cycleTableStatus(${t.id})`}">
+            <strong>${t.name}</strong> <small style="color:var(--muted);">(${t.seats} pers.)</small><br>
+            <span class="badge ${badgeClass}">${labelMap[effectiveStatus]}</span>
+          </button>`;
+      };
+
+      const topHtml = tables.filter(t => t.zone === "top").map(nodeHtml).join("");
+      const bottomHtml = tables.filter(t => t.zone === "bottom").map(nodeHtml).join("");
+
+      el.innerHTML = `
+        <div class="zone-top">${topHtml}</div>
+        <div class="street-bar">Pista de la calle</div>
+        <div class="kitchen-box">Cocina</div>
+        <div class="zone-bottom">${bottomHtml}</div>
+      `;
+    }
+
+    function createClientReservation(e) {
+      e.preventDefault();
+      const tableId = Number(document.getElementById("resTableId").value || 0);
+      const date = document.getElementById("resDate").value;
+      const time = document.getElementById("resTime").value;
+      const table = tables.find(t => t.id === tableId);
+
+      if (!table) return showToast("Selecciona una mesa libre en el croquis.");
+      if (table.status !== "free" || isTableBookedAt(tableId, date, time)) {
+        renderFloorLayout("clientFloorMap", "client");
+        return showToast("Esa mesa no está disponible en la fecha u hora elegida.");
+      }
+
+      reservations.unshift({
+        id: Date.now(),
+        tableId,
+        tableName: table.name,
+        customerName: document.getElementById("resName").value.trim(),
+        phone: document.getElementById("resPhone").value.trim(),
+        date,
+        time,
+        guests: document.getElementById("resGuests").value,
+        notes: document.getElementById("resNotes").value.trim(),
+        status: "Confirmada"
+      });
+      saveData();
+      e.target.reset();
+      document.getElementById("resTableId").value = "";
+      document.getElementById("resSelectedLabel").textContent = "Ninguna mesa seleccionada.";
+      renderFloorLayout("clientFloorMap", "client");
+      showToast(`Reserva confirmada en ${table.name}.`);
+    }
+
+    // Login solo para Administración
+    function openAdminModal() { document.getElementById("adminAuthModal").classList.remove("hidden"); }
+    function closeAdminModal() { document.getElementById("adminAuthModal").classList.add("hidden"); }
+    function fillAdminDemo() {
+      document.getElementById("adminEmail").value = ADMIN_CREDS.email;
+      document.getElementById("adminPass").value = ADMIN_CREDS.pass;
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPass").value;
+      if (email !== ADMIN_CREDS.email || pass !== ADMIN_CREDS.pass) {
+        return showToast("Credenciales de administración incorrectas.");
+      }
+      isAdminLogged = true;
+      saveData();
+      closeAdminModal();
+      updateAdminNavbar();
+      showView("admin");
+      showToast("Bienvenido al Panel de Administración.");
+    }
+    function logoutAdmin() {
+      isAdminLogged = false;
+      saveData();
+      updateAdminNavbar();
+      showView("home");
+      showToast("Sesión de administración cerrada.");
+    }
+
+    // Administración
+    function switchAdminTab(tab) {
+      ["menu", "pedidos", "reservas", "mesas"].forEach(t => {
+        document.getElementById("admin" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+        document.getElementById("atab-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "mesas") renderAdminTables();
+    }
+
+    async function addMenuItem(e) {
+      e.preventDefault();
+      const price = parseFloat(document.getElementById("newItemPrice").value);
+      if (isNaN(price) || price <= 0) return showToast("Ingresa un precio válido.");
+
+      let imgSrc = document.getElementById("newItemImg").value.trim();
+      const fileInput = document.getElementById("newItemFile");
+      if (fileInput.files && fileInput.files[0]) {
+        imgSrc = await readFileAsDataUrl(fileInput.files[0]);
+      }
+      if (imgSrc && !isSafeImageUrl(imgSrc)) return showToast("URL de imagen no válida.");
+
+      menu.push({
+        id: Date.now(),
+        name: document.getElementById("newItemName").value.trim(),
+        category: document.getElementById("newItemCat").value,
+        price: Number(price.toFixed(2)),
+        desc: document.getElementById("newItemDesc").value.trim(),
+        img: imgSrc || FALLBACK_IMG,
+        available: true
+      });
+      saveData();
+      e.target.reset();
+      renderAdminMenu();
+      renderPublicMenu();
+      showToast("Plato agregado a la carta.");
+    }
+
+    function openEditItemModal(id) {
+      const item = menu.find(i => i.id === id);
+      if (!item) return;
+
+      editUploadedDataUrl = "";
+      document.getElementById("editItemId").value = item.id;
+      document.getElementById("editItemName").value = item.name;
+      document.getElementById("editItemCat").value = item.category;
+      document.getElementById("editItemPrice").value = Number(item.price).toFixed(2);
+      document.getElementById("editItemDesc").value = item.desc;
+      document.getElementById("editItemImgFile").value = "";
+
+      const isDataUrl = String(item.img || "").startsWith("data:");
+      document.getElementById("editItemImgUrl").value = isDataUrl ? "" : (item.img || "");
+      document.getElementById("editItemPreview").src = isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG;
+
+      document.getElementById("editItemModal").classList.remove("hidden");
+    }
+
+    function closeEditItemModal() {
+      editUploadedDataUrl = "";
+      document.getElementById("editItemModal").classList.add("hidden");
+    }
+
+    function previewEditUrl() {
+      if (editUploadedDataUrl) return;
+      const url = document.getElementById("editItemImgUrl").value.trim();
+      document.getElementById("editItemPreview").src = isSafeImageUrl(url) ? url : FALLBACK_IMG;
+    }
+
+    async function handleEditFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      editUploadedDataUrl = await readFileAsDataUrl(file);
+      document.getElementById("editItemPreview").src = editUploadedDataUrl;
+    }
+
+    function saveEditedItem(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById("editItemId").value);
+      const item = menu.find(i => i.id === id);
+      if (!item) return;
+
+      const name = document.getElementById("editItemName").value.trim();
+      const category = document.getElementById("editItemCat").value;
+      const price = parseFloat(String(document.getElementById("editItemPrice").value).replace(",", "."));
+      const desc = document.getElementById("editItemDesc").value.trim();
+      const urlInput = document.getElementById("editItemImgUrl").value.trim();
+
+      if (!name) return showToast("El nombre no puede estar vacío.");
+      if (isNaN(price) || price <= 0) return showToast("Ingresa un precio válido mayor a 0.");
+      if (!editUploadedDataUrl && urlInput && !isSafeImageUrl(urlInput)) return showToast("URL de imagen no válida.");
+
+      item.name = name;
+      item.category = category;
+      item.price = Number(price.toFixed(2));
+      item.desc = desc;
+      if (editUploadedDataUrl) item.img = editUploadedDataUrl;
+      else if (urlInput) item.img = urlInput;
+
+      cart.forEach(c => { if (c.id === id) c.name = name; });
+      saveData();
+      closeEditItemModal();
+      renderAdminMenu();
+      renderPublicMenu();
+      renderCart();
+      showToast(`Plato actualizado: ${item.name}`);
+    }
+
+    function saveInlinePrice(id) {
+      const input = document.getElementById(`price-input-${id}`);
+      if (!input) return;
+      const newPrice = parseFloat(String(input.value).replace(",", "."));
+      if (isNaN(newPrice) || newPrice <= 0) return showToast("Ingresa un precio válido mayor a 0.");
+      const item = menu.find(i => i.id === id);
+      if (!item) return;
+      item.price = Number(newPrice.toFixed(2));
+      saveData();
+      renderAdminMenu();
+      renderPublicMenu();
+      renderCart();
+      showToast(`Precio actualizado: ${item.name} → S/ ${item.price.toFixed(2)}`);
+    }
+
+    function resetMenuToDefault() {
+      menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      saveData();
+      renderAdminMenu();
+      renderPublicMenu();
+      renderCart();
+      showToast("Carta restaurada a los 44 ítems de Ayllu.");
+    }
+
+    function toggleItemAvailability(id) {
+      const item = menu.find(i => i.id === id);
+      if (item) item.available = !item.available;
+      saveData();
+      renderAdminMenu();
+      renderPublicMenu();
+    }
+
+    function deleteMenuItem(id) {
+      menu = menu.filter(i => i.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      saveData();
+      renderAdminMenu();
+      renderPublicMenu();
+      renderCart();
+      showToast("Plato eliminado.");
+    }
+
+    function renderAdminMenu() {
+      document.getElementById("adminMenuTable").innerHTML = `
+        <table>
+          <thead><tr><th>Foto</th><th>Plato</th><th>Categoría</th><th>Precio (S/)</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${menu.map(item => `
+              <tr>
+                <td><img class="thumb-mini" src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}"></td>
+                <td><strong>${item.name}</strong><br><small style="color:var(--muted);">${item.desc}</small></td>
+                <td>${item.category}</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:0.4rem;">
+                    <input type="number" step="0.5" min="0.5" id="price-input-${item.id}" class="price-input" value="${Number(item.price).toFixed(2)}" />
+                    <button class="btn btn-primary btn-sm" onclick="saveInlinePrice(${item.id})">Guardar</button>
+                  </div>
+                </td>
+                <td><span class="badge ${item.available ? 'badge-ok' : 'badge-off'}">${item.available ? 'Disponible' : 'Agotado'}</span></td>
+                <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick="openEditItemModal(${item.id})">Editar</button>
+                  <button class="btn btn-outline btn-sm" onclick="toggleItemAvailability(${item.id})">${item.available ? 'Agotar' : 'Activar'}</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteMenuItem(${item.id})">Eliminar</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function updateOrderStatus(id, status) {
+      const order = orders.find(o => o.id === id);
+      if (order) order.status = status;
+      saveData();
+      renderAdminOrders();
+      showToast("Estado actualizado.");
+    }
+
+    function renderAdminOrders() {
+      document.getElementById("adminOrdersTable").innerHTML = orders.length ? `
+        <table><thead><tr><th>Cliente</th><th>Entrega</th><th>Detalle</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+        ${orders.map(o => `
+          <tr>
+            <td><strong>${o.customerName}</strong><br><small style="color:var(--muted);">${o.phone || ""}</small><br><small style="color:var(--muted);">${o.date}</small></td>
+            <td>${o.deliveryType || "Para llevar"}<br><small style="color:var(--muted);">${o.address || ""}</small></td>
+            <td>${o.items}</td>
+            <td>S/ ${Number(o.total).toFixed(2)}</td>
+            <td>
+              <select onchange="updateOrderStatus(${o.id}, this.value)">
+                ${["Pendiente", "En preparación", "Entregado", "Cancelado"].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `).join("")}
+        </tbody></table>` : "<p style='color:var(--muted)'>No hay pedidos registrados.</p>";
+    }
+
+    function updateReservationStatus(id, status) {
+      const r = reservations.find(x => x.id === id);
+      if (r) r.status = status;
+      saveData();
+      renderAdminReservations();
+      renderFloorLayout("clientFloorMap", "client");
+      showToast("Estado de reserva actualizado.");
+    }
+
+    function renderAdminReservations() {
+      document.getElementById("adminReservationsTable").innerHTML = reservations.length ? `
+        <table><thead><tr><th>Cliente</th><th>Mesa</th><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th></tr></thead><tbody>
+        ${reservations.map(r => `
+          <tr>
+            <td><strong>${r.customerName}</strong><br><small style="color:var(--muted);">${r.phone || "-"}</small></td>
+            <td>${r.tableName || (r.tableId ? `Mesa ${r.tableId}` : "-")}</td>
+            <td>${r.date}</td>
+            <td>${r.time}</td>
+            <td>${r.guests}</td>
+            <td>
+              <select onchange="updateReservationStatus(${r.id}, this.value)">
+                ${["Confirmada", "Completada", "Cancelada"].map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `).join("")}
+        </tbody></table>` : "<p style='color:var(--muted)'>No hay reservas registradas.</p>";
+    }
+
+    function setTableStatus(id, status) {
+      const t = tables.find(x => x.id === id);
+      if (!t) return;
+      t.status = status;
+      saveData();
+      renderAdminTables();
+      renderFloorLayout("clientFloorMap", "client");
+      showToast(`${t.name} actualizada.`);
+    }
+
+    function cycleTableStatus(id) {
+      const order = ["free", "occupied", "maintenance"];
+      const t = tables.find(x => x.id === id);
+      if (!t) return;
+      const next = order[(order.indexOf(t.status) + 1) % order.length];
+      setTableStatus(id, next);
+    }
+
+    function renderAdminTables() {
+      renderFloorLayout("adminFloorMap", "admin");
+      document.getElementById("adminTableControls").innerHTML = `
+        <table>
+          <thead><tr><th>Mesa</th><th>Zona</th><th>Capacidad</th><th>Estado operativo</th></tr></thead>
+          <tbody>
+            ${tables.map(t => `
+              <tr>
+                <td><strong>${t.name}</strong></td>
+                <td>${t.zone === "top" ? "Al otro lado de la pista" : "Salón principal (Cocina)"}</td>
+                <td>${t.seats} personas</td>
+                <td>
+                  <select onchange="setTableStatus(${t.id}, this.value)">
+                    <option value="free" ${t.status === "free" ? "selected" : ""}>Libre</option>
+                    <option value="occupied" ${t.status === "occupied" ? "selected" : ""}>Ocupada</option>
+                    <option value="maintenance" ${t.status === "maintenance" ? "selected" : ""}>Mantenimiento</option>
+                  </select>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function syncHashRoute() {
+      const match = location.hash.match(/^#platillo=(\d+)$/);
+      if (match) {
+        activeDishId = Number(match[1]);
+        showView("detail");
+      } else {
+        showView("home");
+      }
+    }
+
+    window.addEventListener("hashchange", syncHashRoute);
+    updateAdminNavbar();
+    renderCart();
+    syncHashRoute();
+  </script>
+</body>
+</html>
