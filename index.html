@@ -100,6 +100,13 @@
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
     .btn-outline { background: var(--surface-2); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      border-color: #0b0b0d;
+      box-shadow: 0 4px 0 #0b0b0d;
+    }
+    .btn-whatsapp:hover { filter: brightness(1.08); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; }
 
@@ -411,7 +418,9 @@
       border-radius: 10px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.55);
       z-index: 300;
+      max-width: 380px;
     }
+    .toast a { color: #86efac; font-weight: 700; text-decoration: underline; margin-left: 0.35rem; }
   </style>
 </head>
 <body>
@@ -433,7 +442,7 @@
   <!-- PÁGINA PRINCIPAL (CLIENTES: CARTA + PEDIDO + RESERVA) -->
   <main id="viewHome">
     <section class="hero">
-      <span class="hero-tag">Carta para llevar · Trujillo – Perú</span>
+      <span class="hero-tag">Carta para llevar · La Esperanza, Trujillo – Perú</span>
       <h1>AYLLU RESTAURANT</h1>
       <div class="hero-sub">“Más que comida, buenos momentos”</div>
       <p>Pide directo en la carta sin necesidad de registrarte. Toca cualquier foto para abrir su vista ampliada y agregar más platillos.</p>
@@ -485,7 +494,7 @@
             <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Pedido</button>
           </form>
 
-          <div id="lastOrderConfirmation" class="hidden" style="margin-top:1rem; padding:0.8rem; border-radius:10px; background:var(--surface-2); border:1px solid var(--lime); font-size:0.85rem;"></div>
+          <div id="lastOrderConfirmation" class="hidden" style="margin-top:1rem; padding:0.85rem; border-radius:10px; background:var(--surface-2); border:1px solid var(--lime); font-size:0.85rem;"></div>
         </aside>
       </div>
     </section>
@@ -520,7 +529,7 @@
           </div>
 
           <div class="form-group">
-            <label>Selecciona una mesa disponible (croquis del local)</label>
+            <label>Selecciona una mesa disponible (croquis del local · bloqueo de 90 min)</label>
             <div class="floor-legend">
               <span class="badge badge-ok">Libre</span>
               <span class="badge badge-warn">Reservada / Ocupada</span>
@@ -537,13 +546,16 @@
           </div>
           <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
         </form>
+
+        <div id="lastReservationConfirmation" class="hidden" style="margin-top:1rem; padding:0.85rem; border-radius:10px; background:var(--surface-2); border:1px solid var(--lime); font-size:0.85rem;"></div>
       </div>
     </section>
 
     <section class="section" id="ubicacion">
       <h2 class="section-title">Ubicación y Horarios</h2>
       <div class="panel-box" style="text-align:center;">
-        <p><strong>Ciudad:</strong> Trujillo – Perú</p>
+        <p><strong>Dirección:</strong> WXJ3+QJP, Manuel Seoane, La Esperanza 13012, Trujillo – Perú</p>
+        <p style="margin-top:0.35rem;"><strong>WhatsApp:</strong> +51 930 329 499</p>
         <p style="margin-top:0.5rem; color:var(--muted);">Buena comida, mejores historias · Parrilla, pastas, cócteles y amigos</p>
       </div>
     </section>
@@ -721,12 +733,16 @@
   </div>
 
   <footer>
-    <p>&copy; 2026 Ayllu Restaurant — Trujillo, Perú. Todos los derechos reservados.</p>
+    <p>&copy; 2026 Ayllu Restaurant — La Esperanza, Trujillo, Perú. Todos los derechos reservados.</p>
   </footer>
 
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    const WHATSAPP_PHONE = "51930329499";
+    const STORE_ADDRESS = "WXJ3+QJP, Manuel Seoane, La Esperanza 13012";
+    const RESERVATION_BLOCK_MINUTES = 90;
+
     const IMG = {
       parrilla: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80",
       alitas: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1000&q=80",
@@ -820,6 +836,43 @@
       }
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildOrderWhatsAppUrl(order) {
+      const lines = [
+        "*Nuevo Pedido — Ayllu Sabor*",
+        `Pedido #${order.id}`,
+        `Cliente: ${order.customerName}`,
+        `Teléfono: ${order.phone}`,
+        `Entrega: ${order.deliveryType}${order.address ? ` (${order.address})` : ""}`,
+        `Detalle: ${order.items}`,
+        `Total: S/ ${Number(order.total).toFixed(2)}`,
+        `Estado: ${order.status || "Pendiente"}`,
+        `Local: ${STORE_ADDRESS}`
+      ];
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
+    function buildReservationWhatsAppUrl(res) {
+      const lines = [
+        "*Nueva Reserva — Ayllu Sabor*",
+        `Cliente: ${res.customerName}`,
+        `Teléfono: ${res.phone}`,
+        `Mesa: ${res.tableName} (${res.guests} pers.)`,
+        `Fecha/Hora: ${res.date} ${res.time}`,
+        res.notes ? `Notas: ${res.notes}` : null,
+        `Local: ${STORE_ADDRESS}`
+      ].filter(Boolean);
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
     function saveData() {
       try {
         localStorage.setItem("ar_menu", JSON.stringify(menu));
@@ -835,12 +888,14 @@
       }
     }
 
-    function showToast(msg) {
+    function showToast(msg, linkUrl = null, linkLabel = "Abrir WhatsApp") {
       const t = document.getElementById("toast");
-      t.textContent = msg;
+      t.innerHTML = escapeHtml(msg) + (linkUrl
+        ? ` <a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener">${escapeHtml(linkLabel)}</a>`
+        : "");
       t.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 6500);
     }
 
     function readFileAsDataUrl(file) {
@@ -911,16 +966,16 @@
 
       document.getElementById("dishDetailContent").innerHTML = `
         <div class="detail-photo-box">
-          <img src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}">
+          <img src="${isSafeImageUrl(item.img) ? escapeHtml(item.img) : FALLBACK_IMG}" alt="${escapeHtml(item.name)}">
         </div>
         <div class="detail-info">
-          <div class="card-cat">${item.category}</div>
-          <h2 style="font-size:2rem; color:var(--yellow);">${item.name}</h2>
+          <div class="card-cat">${escapeHtml(item.category)}</div>
+          <h2 style="font-size:2rem; color:var(--yellow);">${escapeHtml(item.name)}</h2>
           <div class="detail-price">S/ ${Number(item.price).toFixed(2)}</div>
           <span class="badge ${item.available ? 'badge-ok' : 'badge-off'}" style="width:fit-content;">
             ${item.available ? 'Disponible' : 'Agotado'}
           </span>
-          <p style="color:var(--muted); font-size:1rem;">${item.desc}</p>
+          <p style="color:var(--muted); font-size:1rem;">${escapeHtml(item.desc)}</p>
 
           ${item.available ? `
             <div class="form-group" style="margin-top:0.5rem;">
@@ -961,23 +1016,23 @@
     function renderPublicMenu() {
       const cats = ["Todos", "Parrillas", "Alitas", "Combos", "Pastas y Salteados", "Guarniciones", "Bebidas"];
       document.getElementById("categoryFilters").innerHTML = cats.map(c =>
-        `<button class="btn btn-outline btn-sm filter-btn ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}'; renderPublicMenu()">${c}</button>`
+        `<button class="btn btn-outline btn-sm filter-btn ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}'; renderPublicMenu()">${escapeHtml(c)}</button>`
       ).join("");
 
       const filtered = menu.filter(item => selectedCategory === "Todos" || item.category === selectedCategory);
       document.getElementById("publicMenuGrid").innerHTML = filtered.map(item => `
         <div class="card">
           <div class="card-img-wrap" onclick="openDishPage(${item.id})" title="Toca para ver en página aparte">
-            <img src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}">
+            <img src="${isSafeImageUrl(item.img) ? escapeHtml(item.img) : FALLBACK_IMG}" alt="${escapeHtml(item.name)}">
             <span class="card-zoom-hint">Ampliar</span>
           </div>
           <div class="card-body">
-            <div class="card-cat">${item.category}</div>
+            <div class="card-cat">${escapeHtml(item.category)}</div>
             <div class="card-header">
-              <strong>${item.name}</strong>
+              <strong>${escapeHtml(item.name)}</strong>
               <span class="price">S/ ${Number(item.price).toFixed(2)}</span>
             </div>
-            <p class="card-desc">${item.desc}</p>
+            <p class="card-desc">${escapeHtml(item.desc)}</p>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
               <span class="badge ${item.available ? 'badge-ok' : 'badge-off'}">${item.available ? 'Disponible' : 'Agotado'}</span>
             </div>
@@ -1035,8 +1090,8 @@
       document.getElementById("cartItems").innerHTML = detailed.map(c => `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.45rem 0; border-bottom:1px solid var(--border);">
           <div>
-            <div style="font-size:0.9rem;"><strong>${c.qty}x</strong> ${c.name} — <span style="color:var(--yellow);">S/ ${c.subtotal.toFixed(2)}</span></div>
-            ${c.note ? `<small style="color:var(--cyan);">Nota: ${c.note}</small>` : ""}
+            <div style="font-size:0.9rem;"><strong>${c.qty}x</strong> ${escapeHtml(c.name)} — <span style="color:var(--yellow);">S/ ${c.subtotal.toFixed(2)}</span></div>
+            ${c.note ? `<small style="color:var(--cyan);">Nota: ${escapeHtml(c.note)}</small>` : ""}
           </div>
           <button class="btn btn-danger btn-sm" onclick="removeFromCart(${c.idx})">Quitar</button>
         </div>
@@ -1053,7 +1108,7 @@
       const deliveryType = document.getElementById("orderDeliveryType").value;
       const address = document.getElementById("orderAddress").value.trim();
 
-      orders.unshift({
+      const newOrder = {
         id: Date.now(),
         customerName,
         phone,
@@ -1063,22 +1118,47 @@
         total,
         status: "Pendiente",
         date: new Date().toLocaleString()
-      });
+      };
+
+      orders.unshift(newOrder);
       cart = [];
       saveData();
       renderCart();
       e.target.reset();
 
+      const waUrl = buildOrderWhatsAppUrl(newOrder);
       const box = document.getElementById("lastOrderConfirmation");
       box.classList.remove("hidden");
-      box.innerHTML = `<strong>Pedido registrado</strong> para ${customerName} (${deliveryType}) · Total: <strong>S/ ${total.toFixed(2)}</strong>.`;
-      showToast("Pedido enviado a Ayllu Restaurant.");
+      box.innerHTML = `
+        <div><strong>Pedido registrado</strong> para ${escapeHtml(customerName)} (${escapeHtml(deliveryType)}) · Total: <strong>S/ ${total.toFixed(2)}</strong>.</div>
+        <div style="margin-top:0.65rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">Enviar ticket por WhatsApp</a>
+        </div>
+      `;
+      showToast("Pedido registrado. Envía el ticket por WhatsApp:", waUrl, "Abrir WhatsApp");
     }
 
-    // Mesas y reservas
+    // Mesas y reservas (bloqueo de 90 minutos)
+    function parseReservationStartMinutes(dateStr, timeStr) {
+      if (!dateStr || !timeStr) return null;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const [hh, mm] = timeStr.split(":").map(Number);
+      if ([y, m, d, hh, mm].some(Number.isNaN)) return null;
+      return Date.UTC(y, m - 1, d, hh, mm) / 60000;
+    }
+
     function isTableBookedAt(tableId, date, time) {
-      if (!date || !time) return false;
-      return reservations.some(r => r.tableId === tableId && r.date === date && r.time === time && r.status !== "Cancelada");
+      const targetStart = parseReservationStartMinutes(date, time);
+      if (targetStart === null) return false;
+      const targetEnd = targetStart + RESERVATION_BLOCK_MINUTES;
+
+      return reservations.some(r => {
+        if (r.tableId !== tableId || r.status === "Cancelada") return false;
+        const existingStart = parseReservationStartMinutes(r.date, r.time);
+        if (existingStart === null) return r.date === date && r.time === time;
+        const existingEnd = existingStart + RESERVATION_BLOCK_MINUTES;
+        return targetStart < existingEnd && targetEnd > existingStart;
+      });
     }
 
     function onReservationScheduleChange() {
@@ -1087,7 +1167,7 @@
       const time = document.getElementById("resTime").value;
       if (selectedId && isTableBookedAt(selectedId, date, time)) {
         document.getElementById("resTableId").value = "";
-        document.getElementById("resSelectedLabel").textContent = "La mesa elegida ya está reservada en ese horario; selecciona otra.";
+        document.getElementById("resSelectedLabel").textContent = "La mesa elegida tiene conflicto dentro del bloque de 90 min; selecciona otra.";
       }
       renderFloorLayout("clientFloorMap", "client");
     }
@@ -1126,7 +1206,7 @@
             class="table-node ${effectiveStatus} ${isSelected ? "selected" : ""}"
             ${disabled ? "disabled" : ""}
             onclick="${mode === "client" ? `selectTableForReservation(${t.id})` : `cycleTableStatus(${t.id})`}">
-            <strong>${t.name}</strong> <small style="color:var(--muted);">(${t.seats} pers.)</small><br>
+            <strong>${escapeHtml(t.name)}</strong> <small style="color:var(--muted);">(${t.seats} pers.)</small><br>
             <span class="badge ${badgeClass}">${labelMap[effectiveStatus]}</span>
           </button>`;
       };
@@ -1152,10 +1232,10 @@
       if (!table) return showToast("Selecciona una mesa libre en el croquis.");
       if (table.status !== "free" || isTableBookedAt(tableId, date, time)) {
         renderFloorLayout("clientFloorMap", "client");
-        return showToast("Esa mesa no está disponible en la fecha u hora elegida.");
+        return showToast("Esa mesa no está disponible en el bloque de 90 minutos elegido.");
       }
 
-      reservations.unshift({
+      const newRes = {
         id: Date.now(),
         tableId,
         tableName: table.name,
@@ -1166,13 +1246,25 @@
         guests: document.getElementById("resGuests").value,
         notes: document.getElementById("resNotes").value.trim(),
         status: "Confirmada"
-      });
+      };
+
+      reservations.unshift(newRes);
       saveData();
       e.target.reset();
       document.getElementById("resTableId").value = "";
       document.getElementById("resSelectedLabel").textContent = "Ninguna mesa seleccionada.";
       renderFloorLayout("clientFloorMap", "client");
-      showToast(`Reserva confirmada en ${table.name}.`);
+
+      const waUrl = buildReservationWhatsAppUrl(newRes);
+      const box = document.getElementById("lastReservationConfirmation");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div><strong>Reserva confirmada</strong> en ${escapeHtml(table.name)} para ${escapeHtml(newRes.customerName)} (${escapeHtml(date)} ${escapeHtml(time)}).</div>
+        <div style="margin-top:0.65rem;">
+          <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">Confirmar reserva por WhatsApp</a>
+        </div>
+      `;
+      showToast(`Reserva confirmada en ${table.name}.`, waUrl, "Abrir WhatsApp");
     }
 
     // Login solo para Administración
@@ -1359,9 +1451,9 @@
           <tbody>
             ${menu.map(item => `
               <tr>
-                <td><img class="thumb-mini" src="${isSafeImageUrl(item.img) ? item.img : FALLBACK_IMG}" alt="${item.name}"></td>
-                <td><strong>${item.name}</strong><br><small style="color:var(--muted);">${item.desc}</small></td>
-                <td>${item.category}</td>
+                <td><img class="thumb-mini" src="${isSafeImageUrl(item.img) ? escapeHtml(item.img) : FALLBACK_IMG}" alt="${escapeHtml(item.name)}"></td>
+                <td><strong>${escapeHtml(item.name)}</strong><br><small style="color:var(--muted);">${escapeHtml(item.desc)}</small></td>
+                <td>${escapeHtml(item.category)}</td>
                 <td>
                   <div style="display:flex; align-items:center; gap:0.4rem;">
                     <input type="number" step="0.5" min="0.5" id="price-input-${item.id}" class="price-input" value="${Number(item.price).toFixed(2)}" />
@@ -1390,17 +1482,20 @@
 
     function renderAdminOrders() {
       document.getElementById("adminOrdersTable").innerHTML = orders.length ? `
-        <table><thead><tr><th>Cliente</th><th>Entrega</th><th>Detalle</th><th>Total</th><th>Estado</th></tr></thead><tbody>
+        <table><thead><tr><th>Cliente</th><th>Entrega</th><th>Detalle</th><th>Total</th><th>Estado</th><th>WhatsApp</th></tr></thead><tbody>
         ${orders.map(o => `
           <tr>
-            <td><strong>${o.customerName}</strong><br><small style="color:var(--muted);">${o.phone || ""}</small><br><small style="color:var(--muted);">${o.date}</small></td>
-            <td>${o.deliveryType || "Para llevar"}<br><small style="color:var(--muted);">${o.address || ""}</small></td>
-            <td>${o.items}</td>
+            <td><strong>${escapeHtml(o.customerName)}</strong><br><small style="color:var(--muted);">${escapeHtml(o.phone || "")}</small><br><small style="color:var(--muted);">${escapeHtml(o.date)}</small></td>
+            <td>${escapeHtml(o.deliveryType || "Para llevar")}<br><small style="color:var(--muted);">${escapeHtml(o.address || "")}</small></td>
+            <td>${escapeHtml(o.items)}</td>
             <td>S/ ${Number(o.total).toFixed(2)}</td>
             <td>
               <select onchange="updateOrderStatus(${o.id}, this.value)">
                 ${["Pendiente", "En preparación", "Entregado", "Cancelado"].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join("")}
               </select>
+            </td>
+            <td>
+              <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(buildOrderWhatsAppUrl(o))}" target="_blank" rel="noopener">Ticket</a>
             </td>
           </tr>
         `).join("")}
@@ -1418,18 +1513,21 @@
 
     function renderAdminReservations() {
       document.getElementById("adminReservationsTable").innerHTML = reservations.length ? `
-        <table><thead><tr><th>Cliente</th><th>Mesa</th><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th></tr></thead><tbody>
+        <table><thead><tr><th>Cliente</th><th>Mesa</th><th>Fecha</th><th>Hora</th><th>Personas</th><th>Estado</th><th>WhatsApp</th></tr></thead><tbody>
         ${reservations.map(r => `
           <tr>
-            <td><strong>${r.customerName}</strong><br><small style="color:var(--muted);">${r.phone || "-"}</small></td>
-            <td>${r.tableName || (r.tableId ? `Mesa ${r.tableId}` : "-")}</td>
-            <td>${r.date}</td>
-            <td>${r.time}</td>
-            <td>${r.guests}</td>
+            <td><strong>${escapeHtml(r.customerName)}</strong><br><small style="color:var(--muted);">${escapeHtml(r.phone || "-")}</small></td>
+            <td>${escapeHtml(r.tableName || (r.tableId ? `Mesa ${r.tableId}` : "-"))}</td>
+            <td>${escapeHtml(r.date)}</td>
+            <td>${escapeHtml(r.time)}</td>
+            <td>${escapeHtml(r.guests)}</td>
             <td>
               <select onchange="updateReservationStatus(${r.id}, this.value)">
                 ${["Confirmada", "Completada", "Cancelada"].map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join("")}
               </select>
+            </td>
+            <td>
+              <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(buildReservationWhatsAppUrl(r))}" target="_blank" rel="noopener">Aviso</a>
             </td>
           </tr>
         `).join("")}
@@ -1462,7 +1560,7 @@
           <tbody>
             ${tables.map(t => `
               <tr>
-                <td><strong>${t.name}</strong></td>
+                <td><strong>${escapeHtml(t.name)}</strong></td>
                 <td>${t.zone === "top" ? "Al otro lado de la pista" : "Salón principal (Cocina)"}</td>
                 <td>${t.seats} personas</td>
                 <td>
